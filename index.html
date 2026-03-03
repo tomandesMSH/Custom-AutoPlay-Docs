@@ -1,0 +1,224 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Custom AutoPlay Docs</title>
+    <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+    <div class="nav-logo">Custom<span>AutoPlay</span>Docs</div>
+    <ul>
+        <li><a href="#why">Why?</a></li>
+        <li><a href="#features">Features</a></li>
+        <li><a href="#how">How to use?</a></li>
+        <li><a href="#tech">How it works</a></li>
+        <li><a href="https://github.com/tomandesMSH/Custom-AutoPlay">GitHub</a></li>
+    </ul>
+</nav>
+
+<!-- HERO -->
+<div class="hero">
+    <h1>Custom <span>AutoPlay</span> Documentation</h1>
+    <p class="subtitle">Regedit automation tool</p>
+    <p class="meta">built for Windows, built with ♡  • by tomandesMSH</p>
+    <div class="hero-buttons">
+        <a href="https://github.com/tomandesMSH/Custom-AutoPlay/releases" class="btn btn-red">↓ Download latest</a>
+        <a href="https://github.com/tomandesMSH/Custom-AutoPlay" class="btn btn-outline">See on GitHub →</a>
+    </div>
+</div>
+
+<hr>
+
+<!-- WHY -->
+<section id="why">
+    <h2>Why is this process automated?</h2>
+    <p>Adding a custom AutoPlay entry for CD/DVD drives in Windows requires manually editing multiple registry keys across different hives. Tutorials are either outdated or misleading. This tool automates the entire process - just run it and youre done.</p>
+    <div class="cards">
+        <div class="card">
+            <h3>Tutorials are useless</h3>
+            <p>Most guides are outdated, incomplete, or wrong. Finding accurate info is a nightmare, since Microsoft keeps updating the registrars.</p>
+        </div>
+        <div class="card">
+            <h3>Registry is complicated</h3>
+            <p>Multiple deeply nested keys across different hives. One wrong move and youre cooked.</p>
+        </div>
+        <div class="card">
+            <h3>One tool that fixes it all.</h3>
+            <p>One exe, one run. All registry entries created automatically.</p>
+        </div>
+    </div>
+</section>
+
+<hr>
+
+<!-- FEATURES -->
+<section id="features">
+    <h2>Features</h2>
+    <div class="cards">
+        <div class="card">
+            <h3>Creating a Restore Point</h3>
+            <p>Before touching anything, a Windows restore point is created so you can roll back if needed.</p>
+        </div>
+        <div class="card">
+            <h3>Registry Keys</h3>
+            <p>All necessary registry keys and values are created automatically. No manual editing.</p>
+        </div>
+        <div class="card">
+            <h3>Result</h3>
+            <p>Your chosen app appears as an option in the Windows DVD AutoPlay dialog.</p>
+        </div>
+        <div class="card">
+            <h3>Custom Shell Dialogue</h3>
+            <p>Customize the text shown in the AutoPlay dialog. someday.</p>
+            <span class="tag">coming soon...</span>
+        </div>
+        <div class="card">
+            <h3>Multiple AutoPlay Entries</h3>
+            <p>Register multiple handlers at once. You can still do this by running the program multiple times.</p>
+            <span class="tag">maybe..</span>
+        </div>
+    </div>
+</section>
+
+<hr>
+
+<!-- HOW TO USE -->
+<section id="how">
+    <h2>How to use?</h2>
+    <div class="warn">
+        <div class="warn-icon">⚠️</div>
+        <p><strong>Administrator access required.</strong> This program modifies the Windows Registry and must be run as Administrator. A restore point is created automatically before any changes.</p>
+    </div>
+    <div class="steps">
+        <div class="step">
+            <div class="step-num">1.</div>
+            <h3>Download the exe</h3>
+            <p>Download AutoPlayHandler.exe from the Releases page on GitHub.</p>
+        </div>
+        <div class="step">
+            <div class="step-num">2.</div>
+            <h3>Run as Administrator</h3>
+            <p>Right-click -> "Run as administrator". Required for registry access.</p>
+        </div>
+        <div class="step">
+            <div class="step-num">3.</div>
+            <h3>Follow the setup</h3>
+            <p>The tool guides you through selecting your app and setting it as an autoplay option.</p>
+        </div>
+        <div class="step">
+            <div class="step-num">4.</div>
+            <h3>Try it out!</h3>
+            <p>Insert a CD/DVD. your selected app should now appear in the AutoPlay dialog.</p>
+        </div>
+    </div>
+</section>
+
+<hr>
+
+<!-- TECH -->
+<section id="tech">
+    <h2>Built with</h2>
+    <div class="tech-pills">
+        <a href="https://en.wikipedia.org/wiki/Python_(programming_language)"><span class="pill">python</span></a>
+        <a href="https://docs.python.org/3/library/winreg.html"><span class="pill">winreg</span></a>
+        <a href="https://en.wikipedia.org/wiki/Batch_file"><span class="pill">batch</span></a>
+    </div>
+    <div class="lang-bar">
+        <div class="lang-python"></div>
+        <div class="lang-batch"></div>
+    </div>
+    <div class="lang-labels">
+        <span><span class="lang-dot" style="background:#3572A5"></span>Python 98.9%</span>
+        <span><span class="lang-dot" style="background:#C1F12E"></span>Batch 1.1%</span>
+    </div>
+<br>
+<br>
+<hr>
+<h2>Code Explained</h2>
+<h2 style="font-size:15px">The same code, just with more comments.</h2>
+
+<div class="warn">
+    <pre>import os
+import time
+import ctypes       # used to call Windows API functions (like admin check)
+import sys
+import winreg       # used to read/write Windows Registry
+import subprocess   # used to run external programs (the .bat file)
+
+# ===== ADMIN CHECK =====
+def is_admin():
+    try:
+        return ctypes.windll.shell32.IsUserAnAdmin()  # asks Windows if current user is admin
+    except:
+        return False
+
+if not is_admin():
+    # if not admin, re-launches the script with "runas" = triggers UAC prompt
+    ctypes.windll.shell32.ShellExecuteW(
+        None, "runas", sys.executable, " ".join(sys.argv), None, 1
+    )
+    sys.exit()  # closes the non-admin instance
+
+# ===== INTRO =====
+input("...Press ENTER to continue...")  # pauses until user presses Enter
+
+os.system("cls")  # clears the terminal
+
+# ===== QUESTIONS =====
+AppName = input("What is the name of the app...")   # e.g. "VLC"
+Action  = input("What is the name of the action...") # e.g. "Open with VLC"
+Path    = input("Where is the app stored?...")       # e.g. "C:/Program Files/VLC/vlc.exe"
+
+def reg_escape(path):
+    return path.replace("/", "\\")  # converts forward slashes to backslashes for registry compatibility
+
+EscapedPath = reg_escape(Path)  # stores the corrected path
+
+# ===== WRITE REGISTRY =====
+
+# creates HKEY_CLASSES_ROOT\VLC.AutoPlay and sets its default value
+with winreg.CreateKey(winreg.HKEY_CLASSES_ROOT, f"{AppName}.AutoPlay") as key:
+    winreg.SetValueEx(key, "", 0, winreg.REG_SZ, f"{AppName} AutoPlay")
+
+# creates the \shell subkey and sets default to "open"
+with winreg.CreateKey(winreg.HKEY_CLASSES_ROOT, f"{AppName}.AutoPlay\\shell") as key:
+    winreg.SetValueEx(key, "", 0, winreg.REG_SZ, "open")
+
+# creates \shell\open\command — tells Windows what to actually run when AutoPlay fires
+# "%1" = the drive path passed by Windows (e.g. D:\)
+with winreg.CreateKey(winreg.HKEY_CLASSES_ROOT, f"{AppName}.AutoPlay\\shell\\open\\command") as key:
+    winreg.SetValueEx(key, "", 0, winreg.REG_SZ, f'"{EscapedPath}" "%1"')
+
+# opens the PlayDVDMovieOnArrival event handler list and registers the new handler name
+play_dvd_key_path = r"SOFTWARE\Microsoft\Windows\CurrentVersion\Explorer\AutoplayHandlers\EventHandlers\PlayDVDMovieOnArrival"
+with winreg.OpenKey(winreg.HKEY_LOCAL_MACHINE, play_dvd_key_path, 0, winreg.KEY_SET_VALUE) as key:
+    winreg.SetValueEx(key, f"{AppName}Handler", 0, winreg.REG_SZ, "")  # registers e.g. "VLCHandler" as an empty string value
+
+# creates the handler's own key under Handlers\ and fills in its 5 required values
+handlers_key_path = r"SOFTWARE\Microsoft\Windows\CurrentVersion\Explorer\AutoplayHandlers\Handlers"
+with winreg.CreateKey(winreg.HKEY_LOCAL_MACHINE, f"{handlers_key_path}\\{AppName}Handler") as key:
+    winreg.SetValueEx(key, "Action",      0, winreg.REG_SZ, Action)               # the label shown in AutoPlay dialog
+    winreg.SetValueEx(key, "DefaultIcon", 0, winreg.REG_SZ, f"{EscapedPath},0")   # icon shown next to the action (,0 = first icon in the exe)
+    winreg.SetValueEx(key, "InvokeProgID",0, winreg.REG_SZ, f"{AppName}.AutoPlay")# links back to the HKCR key we created above
+    winreg.SetValueEx(key, "InvokeVerb",  0, winreg.REG_SZ, "open")               # the verb to invoke (matches \shell\open)
+    winreg.SetValueEx(key, "Provider",    0, winreg.REG_SZ, AppName)              # the app name shown as provider in dialog
+
+# runs rexplorer.bat — restarts explorer.exe so the new AutoPlay entry loads without a full reboot
+subprocess.call(bat_file)</pre>
+</div>
+</section>
+<footer>
+    <div class="footer-brand"><strong>Custom AutoPlay Handler</strong> - Tomáš Vaněk</div>
+    <div class="footer-links">
+        <a href="https://github.com/tomandesMSH/Custom-AutoPlay">GitHub</a>
+        <a href="https://github.com/tomandesMSH/Custom-AutoPlay/releases">Download</a>
+        <a href="https://github.com/tomandesMSH/Custom-AutoPlay/blob/main/README.md">README</a>
+    </div>
+</footer>
+
+</body>
+</html>
